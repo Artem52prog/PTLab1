@@ -1,0 +1,62 @@
+@startuml class_diagram
+' UML-диаграмма классов итогового проекта (лабораторная работа № 1).
+' Исходник можно отрисовать на https://www.plantuml.com/plantuml/ru/
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+package "src" {
+
+    class DataReader <<abstract>> {
+        + read(path: str): DataType
+    }
+
+    class TextDataReader {
+        + key: str
+        + students: DataType
+        + read(path: str): DataType
+    }
+
+    class XmlDataReader {
+        + students: DataType
+        + read(path: str): DataType
+        - _parse_score(text: str, student: str): int
+    }
+
+    class CalcRating {
+        + data: DataType
+        + rating: RatingType
+        + calc(): RatingType
+    }
+
+    class CalcTopStudents {
+        + data: DataType
+        + rating: RatingType
+        + calc(): list[str]
+    }
+
+    class Types <<module>> {
+        DataType
+        RatingType
+    }
+
+    class Main <<module>> {
+        + get_path_from_arguments(args): str
+        + get_reader(path: str): DataReader
+        + main(): None
+    }
+}
+
+DataReader <|-- TextDataReader
+DataReader <|-- XmlDataReader
+CalcTopStudents --> CalcRating : использует
+Main --> DataReader : создаёт
+Main --> CalcRating : использует
+Main --> CalcTopStudents : использует
+TextDataReader ..> Types
+XmlDataReader ..> Types
+CalcRating ..> Types
+CalcTopStudents ..> Types
+Main ..> Types
+
+@enduml
