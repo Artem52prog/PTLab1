@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
 """Модульные тесты вспомогательных функций main.py."""
 
+import sys
+
 import pytest
 
-from src.main import get_path_from_arguments, get_reader
+from src.main import get_path_from_arguments, get_reader, main
 from src.TextDataReader import TextDataReader
 from src.XmlDataReader import XmlDataReader
 
@@ -39,3 +41,15 @@ class TestMain:
     def test_get_reader_unsupported_format(self) -> None:
         with pytest.raises(ValueError):
             get_reader("data/data.json")
+
+    def test_main_prints_rating(self, monkeypatch, capsys, tmpdir) -> None:
+        path = tmpdir.join("data.txt")
+        path.write_text("Иванов Иван Иванович\n    химия:90\n",
+                        encoding="utf-8")
+        monkeypatch.setattr(
+            sys, "argv", ["main.py", "-p", str(path)])
+        main()
+        captured = capsys.readouterr()
+        assert "Students:" in captured.out
+        assert "Rating:" in captured.out
+        assert "Top students:" in captured.out
