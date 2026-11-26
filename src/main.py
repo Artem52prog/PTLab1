@@ -5,7 +5,9 @@ import argparse
 import sys
 
 from src.CalcRating import CalcRating
+from src.DataReader import DataReader
 from src.TextDataReader import TextDataReader
+from src.XmlDataReader import XmlDataReader
 
 
 def get_path_from_arguments(args) -> str:
@@ -17,10 +19,20 @@ def get_path_from_arguments(args) -> str:
     return parsed.path
 
 
+def get_reader(path: str) -> DataReader:
+    """Выбрать читатель данных по расширению файла."""
+    lowered = path.lower()
+    if lowered.endswith(".txt"):
+        return TextDataReader()
+    if lowered.endswith(".xml"):
+        return XmlDataReader()
+    raise ValueError(f"Неподдерживаемый формат файла: {path}")
+
+
 def main() -> None:
     """Прочитать данные, посчитать рейтинг и вывести результат."""
     path = get_path_from_arguments(sys.argv[1:])
-    students = TextDataReader().read(path)
+    students = get_reader(path).read(path)
     print("Students: ", students)
 
     rating = CalcRating(students).calc()
