@@ -3,11 +3,13 @@
 
 import pytest
 
-from src.main import get_path_from_arguments
+from src.main import get_path_from_arguments, get_reader
+from src.TextDataReader import TextDataReader
+from src.XmlDataReader import XmlDataReader
 
 
 class TestMain:
-    """Тесты разбора аргументов командной строки."""
+    """Тесты разбора аргументов и выбора читателя."""
 
     @pytest.fixture()
     def correct_arguments_string(self) -> tuple[list[str], str]:
@@ -27,3 +29,13 @@ class TestMain:
         with pytest.raises(SystemExit) as error:
             get_path_from_arguments(noncorrect_arguments_string[0])
         assert error.type == SystemExit
+
+    def test_get_reader_text(self) -> None:
+        assert isinstance(get_reader("data/data.txt"), TextDataReader)
+
+    def test_get_reader_xml(self) -> None:
+        assert isinstance(get_reader("DATA/DATA.XML"), XmlDataReader)
+
+    def test_get_reader_unsupported_format(self) -> None:
+        with pytest.raises(ValueError):
+            get_reader("data/data.json")
