@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <student name="Иванов Иван Иванович">
+        <subject name="математика">80</subject>
+        <subject name="программирование">90</subject>
+        <subject name="литература">76</subject>
+    </student>
+    <student name="Петров Петр Петрович">
+        <subject name="математика">100</subject>
+        <subject name="социология">90</subject>
+        <subject name="химия">61</subject>
+    </student>
+</root>
