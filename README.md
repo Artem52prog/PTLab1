@@ -125,6 +125,7 @@ rating
 ├── .gitignore
 ├── LICENSE                              # лицензия MIT
 ├── README.md
+├── pytest.ini                           # настройки pytest
 └── requirements.txt
 ```
 
@@ -291,14 +292,11 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
-# путь к пакету src для импортов
-$env:PYTHONPATH = "./"
-
 # проверка стиля (PEP 8)
 pycodestyle src test
 
-# тесты с покрытием
-pytest --cov=src --cov-report=term-missing test
+# тесты с покрытием (путь к пакету src задан в pytest.ini)
+pytest --cov=src --cov-report=term-missing
 
 # запуск на текстовом файле
 python -m src.main -p data/data.txt
@@ -313,8 +311,7 @@ python -m src.main -p data/data.xml
 conda create -n tplab1-env python=3.10
 conda activate tplab1-env
 pip install -r requirements.txt
-$env:PYTHONPATH = "./"
-pytest test
+pytest
 ```
 
 ### 7.3. Пример вывода программы
@@ -337,7 +334,7 @@ Top students:  ['Петров Петр Петрович']
 2. `actions/setup-python@v5` — установка Python 3.10;
 3. установка зависимостей из `requirements.txt`;
 4. `pycodestyle src test` — проверка соответствия PEP 8;
-5. `pytest --cov=src --cov-report=term-missing test` — запуск тестов
+5. `pytest --cov=src --cov-report=term-missing` — запуск тестов
    с отчётом о покрытии.
 
 Если хотя бы один шаг завершается с ошибкой, workflow помечается красным
@@ -368,7 +365,7 @@ merge-коммиты.
 История на момент оформления README:
 
 ```
-* 35675db (HEAD -> main) Add UML class diagram source
+* 35675db Add UML class diagram source
 * 1b8526a Add .gitignore
 * e436d27 Add MIT license
 *   a7b54d1 Merge branch 'feature/top-students'
@@ -388,7 +385,7 @@ merge-коммиты.
 ## 10. Результаты тестирования
 
 ```
-$ pytest --cov=src --cov-report=term-missing test
+$ pytest --cov=src --cov-report=term-missing
 ...............................                                          [100%]
 
 ---------- coverage: platform win32, python 3.10.11-final-0 ----------
