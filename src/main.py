@@ -5,6 +5,7 @@ import argparse
 import sys
 
 from src.CalcRating import CalcRating
+from src.CalcTopStudents import CalcTopStudents
 from src.DataReader import DataReader
 from src.TextDataReader import TextDataReader
 from src.XmlDataReader import XmlDataReader
@@ -37,6 +38,9 @@ def main() -> None:
 
     rating = CalcRating(students).calc()
     print("Rating: ", rating)
+
+    top_students = CalcTopStudents(students).calc()
+    print("Top students: ", top_students)
 
 
 if __name__ == "__main__":
