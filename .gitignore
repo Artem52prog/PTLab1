@@ -1,0 +1,35 @@
+# Служебные файлы Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Виртуальные окружения
+.venv/
+venv/
+env/
+ENV/
+.env
+
+# Сборка и пакеты
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Результаты тестирования и покрытия
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Файлы IDE и ОС
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Локальные данные и журналы
+*.log
